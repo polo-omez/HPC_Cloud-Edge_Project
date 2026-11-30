@@ -1,0 +1,198 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Evaluación de Orquestación Autónoma Cloud-Edge-Orbit: KubeEdge frente a Kubernetes ligero bajo Enlaces LEO Intermitentes}
+
+\author{
+\IEEEauthorblockN{Pablo Gómez Chamorro}
+\IEEEauthorblockA{\textit{Escuela Politécnica Superior} \\
+\textit{Universidad Autónoma de Madrid}\\
+Madrid, España \\
+pablo.gomezchamorro@estudiante.uam.es}
+ \and
+ \IEEEauthorblockN{Dumitru Cristian Dobrota}
+ \IEEEauthorblockA{\textit{Escuela Politécnica Superior} \\
+ \textit{Universidad Autónoma de Madrid}\\
+ Madrid, España \\
+ dumitru.dobrota@estudiante.uam.es}
+}
+
+\maketitle
+
+\begin{abstract}
+La operación remota de cargas de cómputo en satélites de órbita baja terrestre (LEO) se enfrenta a ventanas de contacto intermitentes, ancho de banda limitado, recursos embarcados restringidos y reinicios provocados por el entorno de radiación. Estas condiciones contradicen el supuesto habitual de Kubernetes estándar, que requiere un plano de control accesible de forma continua. Este trabajo propone diseñar, desplegar y evaluar un banco de pruebas reproducible que compara una arquitectura de orquestación edge autónoma (KubeEdge) frente a un baseline basado en Kubernetes ligero (K3s) bajo un enlace orbital emulado.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Computación espacial, cloud-edge-orbit, KubeEdge, K3s, tolerancia a particiones, emulación de red, enlaces LEO.
+\end{IEEEkeywords}
+
+\section{Introducción y Objetivos}
+
+Los satélites modernos han dejado de comportarse únicamente como sensores remotos para convertirse en nodos de cómputo capaces de preprocesar datos, detectar eventos y priorizar transmisiones cerca del origen. Procesar a bordo reduce el volumen de descarga hacia las estaciones terrenas y disminuye la latencia de decisión; sin embargo, desplaza la complejidad hacia la gestión de energía, la envolvente térmica, la tolerancia a fallos por radiación y la operación remota sobre enlaces intermitentes~\cite{b1,b2}.
+
+Desde la perspectiva de la informática y los sistemas distribuidos, un sistema espacial completo conforma una plataforma heterogénea, distribuida y parcialmente desconectada. En este escenario, los orquestadores de contenedores convencionales asumen conectividad estable con el plano de control. Cuando un satélite en órbita baja terrestre (LEO, \textit{Low Earth Orbit}) pierde visibilidad con tierra durante periodos prolongados o sufre un reinicio transitorio, la capacidad del nodo embarcado para sostener y recuperar sus servicios de forma autónoma resulta crítica.
+
+La cuestión técnica que marca el propósito del proyecto es la siguiente: \textit{¿en qué medida una arquitectura edge autónoma (KubeEdge) mejora la disponibilidad operativa y la seguridad de actualización de servicios embarcados frente a Kubernetes ligero (K3s) bajo ventanas de contacto LEO intermitentes, y cuál es su sobrecoste en recursos a bordo?}
+
+Para responderla de forma cuantitativa y reproducible, se establecen cuatro objetivos concretos:
+\begin{enumerate}
+    \item Construir un banco de pruebas emulado Tierra--Satélite reproducible sobre virtualización KVM/QEMU con aislamiento entre el plano de gestión y el enlace orbital.
+    \item Comparar la autonomía operativa de K3s (\textit{baseline}) frente a KubeEdge~\cite{b3} ante desconexiones prolongadas y reinicios forzados del nodo satélite.
+    \item Evaluar el impacto del ancho de banda limitado, el tamaño de las imágenes de contenedor y las actualizaciones defectuosas (\textit{rollback}) dentro de ventanas de contacto acotadas.
+    \item Cuantificar el sobrecoste de CPU y memoria del agente embarcado, así como el tiempo de convergencia y resincronización al restablecerse el enlace.
+\end{enumerate}
+
+\section{Arquitectura y Relación con CAP}
+
+\subsection{Ubicación del Cómputo y Dominios de la Misión}
+
+La arquitectura propuesta traslada el modelo de operación \textit{cloud-edge-orbit} a dos componentes claramente diferenciados (Fig.~\ref{fig:arch}):
+\begin{itemize}
+    \item \textbf{Segmento Terreno (\texttt{ground-station}):} Máquina virtual con 2~vCPU, 4~GB de RAM y 25~GB de disco. Contiene el plano de control (\texttt{k3s server} en el \textit{baseline}; \texttt{CloudCore} sobre K3s en la propuesta), un registro local de imágenes de contenedor para evitar dependencias externas y el receptor de telemetría.
+    \item \textbf{Nodo Satélite (\texttt{leo-sat-01}):} Máquina virtual dimensionada con recursos restringidos (2~vCPU, 2~GB de RAM y 20~GB de disco) para representar un computador de a bordo. Ejecuta el agente de orquestación (\texttt{k3s agent} o \texttt{EdgeCore}) junto con el microservicio de misión. En KubeEdge, el módulo \texttt{MetaManager} mantiene una base de datos SQLite local que permite gestionar y reiniciar \textit{pods} sin necesidad de contactar con tierra~\cite{b3}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.9cm,
+    box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, fill=blue!6, inner sep=5pt},
+    sub/.style={draw, rounded corners=1pt, align=center, font=\tiny, fill=white, inner sep=3pt, minimum width=2.8cm, minimum height=0.65cm},
+    net/.style={draw, dashed, rounded corners=2pt, align=center, font=\tiny, fill=gray!10, inner sep=4pt, text width=6.6cm},
+    arr/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thick}
+]
+    % Subcajas de Tierra
+    \node[sub] (g_cp) {Plano de Control\\(\texttt{k3s server} / \texttt{CloudCore})};
+    \node[sub, below=0.18cm of g_cp] (g_reg) {Registro OCI local\\+ Receptor de telemetría};
+
+    % Subcajas de Satélite
+    \node[sub, right=1.15cm of g_cp] (s_ag) {Agente Embarcado\\(\texttt{k3s agent} / \texttt{EdgeCore}+SQLite)};
+    \node[sub, below=0.18cm of s_ag] (s_app) {Microservicio Misión\\+ Búfer persistente local};
+
+    % Cajas contenedoras en la capa de fondo (para no tapar las subcajas)
+    \begin{pgfonlayer}{background}
+        \node[box, fit=(g_cp)(g_reg), label={[font=\scriptsize\bfseries]above:Tierra (\texttt{ground-station})}] (ground) {};
+        \node[box, fill=green!7, fit=(s_ag)(s_app), label={[font=\scriptsize\bfseries]above:Satélite (\texttt{leo-sat-01})}] (sat) {};
+    \end{pgfonlayer}
+
+    % Redes inferiores centradas respecto al punto medio de las dos VMs
+    \path (ground.south) -- (sat.south) coordinate[midway] (mid);
+    \node[net, below=0.55cm of mid] (orb)
+        {\textbf{Red orbital aislada (\texttt{orbital-net}, \texttt{10.10.0.10} $\leftrightarrow$ \texttt{10.10.0.20})}\\
+         Emulación LEO en \texttt{leo-sat-01}: \texttt{tc/NetEm} (latencia/BW) + \texttt{iptables} (cortes)};
+    \node[net, below=0.28cm of orb, fill=yellow!10] (mgmt)
+        {\textbf{Red de gestión (\texttt{default} NAT, \texttt{192.168.122.x})}: SSH y recogida de métricas CSV};
+
+    % Conexión vertical directa a la red orbital
+    \draw[arr] (ground.south) -- (ground.south |- orb.north);
+    \draw[arr] (sat.south) -- (sat.south |- orb.north);
+
+    % Conexión exterior hacia la red de gestión
+    \draw[arr, dashed, gray!70!black] (ground.west) -- ++(-0.35,0) |- (mgmt.west);
+    \draw[arr, dashed, gray!70!black] (sat.east) -- ++(0.35,0) |- (mgmt.east);
+\end{tikzpicture}
+\caption{Arquitectura emulada en KVM/QEMU con separación entre red orbital degradada y red de gestión.}
+\label{fig:arch}
+\end{figure}
+
+El aspecto diferencial del banco de pruebas es la separación en dos interfaces de red virtuales por nodo. La red \texttt{default} (\texttt{192.168.122.x}) se reserva en exclusiva para el acceso SSH y la extracción de métricas desde el anfitrión. La red aislada \texttt{orbital-net} (\texttt{10.10.0.0/24}, puente \texttt{virbr-orb} sin salida a Internet y reservas DHCP estáticas \texttt{10.10.0.10} y \texttt{10.10.0.20}) transporta todo el tráfico del clúster. Esto garantiza que la inyección de cortes totales no interrumpa la instrumentación experimental.
+
+\subsection{Conexión con Computación de Altas Prestaciones}
+
+El proyecto aplica conceptos centrales de la asignatura en el ámbito de los sistemas distribuidos y la computación en la nube: administración de infraestructuras mediante virtualización y contenedores (KVM/QEMU), y orquestación declarativa basada en Kubernetes. En este contexto, se selecciona K3s como \textit{baseline} por ser una distribución certificada que conserva la API y la semántica del plano de control de Kubernetes estándar, pero con una huella de memoria viable para un nodo embarcado. Asimismo, se analiza el impacto de la latencia, el ancho de banda y la tolerancia a fallos ante particiones de red, aplicando una metodología rigurosa de evaluación de prestaciones con métricas diferenciadas y experimentos reproducibles.
+
+\subsection{Trabajo Preliminar}
+
+A la fecha de esta entrega inicial, el entorno base de virtualización se encuentra aprovisionado y operativo sobre un anfitrión Linux (16~GB de RAM) con \texttt{libvirt} y KVM/QEMU. Se ha configurado la red aislada \texttt{orbital-net} con asignaciones DHCP fijas por dirección MAC y se han desplegado ambas máquinas virtuales (\texttt{ground-station} y \texttt{leo-sat-01}) a partir de la imagen oficial Ubuntu~24.04 Cloud mediante discos derivados \texttt{qcow2} (\textit{backing file}) e inicialización automatizada vía \texttt{cloud-init}. Este estado limpio se congelará mediante \textit{snapshots} de \texttt{libvirt} (\texttt{base-clean}) para asegurar que tanto K3s como KubeEdge se instalen y evalúen partiendo de condiciones idénticas.
+
+\section{Plan Experimental e Implementación}
+
+\subsection{Supuestos del Entorno Espacial}
+
+En una órbita LEO típica, las ventanas de contacto con una estación terrena rondan los 8--12~minutos cada 90~minutos. Para hacer viable la ejecución repetida de experimentos, se adopta un \textbf{ciclo orbital escalado temporalmente} de 10~minutos: 3~minutos de visibilidad seguidos de 7~minutos de desconexión total. Esta duración supera el umbral de expulsión de \textit{pods} por defecto de Kubernetes (5~minutos), permitiendo observar el fenómeno real de desconexión.
+
+Durante las ventanas de contacto, un script en Bash aplicará mediante \texttt{tc} (Linux NetEm)~\cite{b5} una latencia de $40\pm10$~ms, una pérdida de paquetes del 2\% y límites de ancho de banda de 1, 2 y 5~Mbps. Fuera de ventana, se bloquearán las tramas hacia \texttt{10.10.0.10} mediante reglas \texttt{iptables} sobre la interfaz orbital.
+
+\subsection{Implementación, Entradas, Salidas y Demostración}
+
+Se implementará un microservicio ligero en Python empaquetado en contenedor en dos versiones: \texttt{v1} (estable) y \texttt{v2} (defectuosa, que provoca un fallo a los 15~segundos para evaluar sondas de salud y \textit{rollback}).
+\begin{itemize}
+    \item \textbf{Entradas:} Lotes sintéticos de telemetría generados cada 5~segundos en \texttt{leo-sat-01}, junto con el perfil de conectividad definido por el script orbital.
+    \item \textbf{Salidas:} Registros con marca de tiempo enviados por HTTP al receptor de tierra durante la visibilidad, almacenamiento en búfer persistente local durante los cortes y ficheros CSV con métricas de CPU, memoria y estado de los \textit{pods} recolectados cada segundo.
+    \item \textbf{Demostración observable:} En pantalla dividida (terminal de Tierra y terminal del Satélite) se observará la continuidad del procesado local en KubeEdge tras un corte de enlace y reinicio del nodo, en contraste con la degradación o bloqueo del \textit{baseline} K3s~\cite{b4}.
+\end{itemize}
+
+\subsection{Batería de Experimentos y Métricas}
+
+La Tabla~\ref{tab:exp} resume los cuatro escenarios experimentales previstos. Cada escenario se ejecutará 5~veces tanto en K3s como en KubeEdge, reiniciando las máquinas virtuales desde su \textit{snapshot} correspondiente, para reportar medias y desviaciones estándar. Siguiendo buenas prácticas de evaluación, se separan métricas de \textbf{corrección} (integridad de datos recuperados del búfer), \textbf{rendimiento} (tiempo de despliegue extremo a extremo), \textbf{eficiencia} (CPU y RAM del agente) y \textbf{resiliencia} (disponibilidad, \textit{downtime} y tiempo de recuperación).
+
+\begin{table*}[t]
+\caption{Plan experimental comparativo entre K3s (\textit{baseline}) y KubeEdge bajo enlace LEO emulado}
+\label{tab:exp}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.6cm}p{4.8cm}p{3.4cm}p{5.2cm}@{}}
+\toprule
+\textbf{Experimento} & \textbf{Procedimiento automatizado} & \textbf{Variables independientes} & \textbf{Métricas a registrar} \\
+\midrule
+1. Autonomía ante corte y reinicio &
+Corte total de 7~min vía \texttt{iptables}; en el minuto~3 se fuerza reinicio del contenedor o del nodo \texttt{leo-sat-01} (simulación de SEFI). &
+Orquestador (K3s vs.\ KubeEdge); tipo de fallo (contenedor vs.\ reinicio de VM). &
+\textit{Downtime} del servicio (s), disponibilidad durante el corte (\%), lotes procesados y conservados en búfer. \\
+\addlinespace
+2. Despliegue con BW limitado &
+Despliegue de \texttt{v1} al inicio de una ventana de 3~min variando el ancho de banda y el peso de la imagen OCI. &
+Ancho de banda (1, 2, 5~Mbps); tamaño de imagen (estándar $\sim$300~MB vs.\ Alpine $\sim$30~MB). &
+Tiempo de despliegue extremo a extremo (s), tasa de éxito antes del corte (\%), volumen transferido (MB). \\
+\addlinespace
+3. Actualización defectuosa y \textit{rollback} &
+Despliegue de \texttt{v2} (fallo a los 15~s) inmediatamente antes de un corte de enlace con sondas \textit{liveness/readiness}. &
+Orquestador; momento del corte respecto a la detección del fallo. &
+Tiempo de detección (s), estado del servicio durante el corte, tiempo total de recuperación tras \textit{rollback} (s). \\
+\addlinespace
+4. Sobrecoste y resincronización &
+Monitorización continua en reposo y bajo carga de misión; restauración de \texttt{iptables} tras 7~min de aislamiento. &
+Orquestador; estado de carga (reposo vs.\ procesado activo). &
+Uso medio/pico de CPU (\%) y RAM (MB) del agente; tiempo de convergencia de estado en Tierra (s). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Limitaciones de la Evidencia}
+
+El entorno emulado presenta tres limitaciones que se documentarán explícitamente al interpretar los resultados: (i)~la ejecución se realiza sobre arquitectura \texttt{x86\_64} virtualizada y no sobre procesadores embarcados tolerantes a radiación (ARM/RISC-V); (ii)~el consumo energético no se mide en vatios reales, sino mediante el uso de CPU y memoria como indicadores indirectos; y (iii)~el ciclo orbital está comprimido temporalmente, por lo que no captura degradaciones a largo plazo como la dosis ionizante total (TID) ni el encaminamiento multi-salto en constelaciones DTN~\cite{b6}.
+
+\section{Impacto Económico}
+
+Los principales beneficiarios de esta arquitectura son los operadores comerciales y agencias que gestionan constelaciones LEO de observación de la Tierra o comunicaciones IoT con decenas o cientos de satélites. La fuente potencial de valor reside en reducir el coste operativo en tierra —automatizando despliegues, evitando ventanas de estación terrena desperdiciadas por descargas interrumpidas de imágenes pesadas— y en mitigar el elevado riesgo financiero de dejar un satélite parcial o totalmente inoperativo (\textit{bricking}) tras una actualización remota fallida. Como contrapartida, introducir una capa de orquestación autónoma añade costes de ingeniería en validación software, endurecimiento de seguridad y consumo adicional de memoria, CPU y potencia eléctrica a bordo. En ausencia de cifras comerciales verificables para el escenario concreto, el supuesto más determinante para su viabilidad económica es que la frecuencia de actualización del software de misión y el ahorro en operación humana superen el coste de los recursos embarcados reservados para ejecutar y mantener el procesamiento autónomo en el satélite.
+
+\begin{thebibliography}{00}
+\bibitem{b1} NASA Small Spacecraft Systems Virtual Institute, ``Small Spacecraft Avionics,'' \textit{State-of-the-Art of Small Spacecraft Technology}, 2024. Disponible: \url{https://www.nasa.gov/smallsat-institute/sst-soa/small-spacecraft-avionics/}.
+\bibitem{b2} NASA Small Spacecraft Systems Virtual Institute, ``Thermal Control,'' \textit{State-of-the-Art of Small Spacecraft Technology}, 2024. Disponible: \url{https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf}.
+\bibitem{b3} KubeEdge Authors, ``KubeEdge Official Documentation: Architecture and Edge Autonomy,'' Cloud Native Computing Foundation (CNCF). Disponible: \url{https://kubeedge.io/}.
+\bibitem{b4} K3s Authors, ``K3s: Lightweight Kubernetes Documentation,'' Cloud Native Computing Foundation (CNCF). Disponible: \url{https://docs.k3s.io/}.
+\bibitem{b5} S. Hemminger, ``Network Emulation with NetEm,'' in \textit{Proc. Linux Conf. Au}, Apr. 2005. Disponible: \url{https://wiki.linuxfoundation.org/networking/netem}.
+\bibitem{b6} NASA, ``Delay/Disruption Tolerant Networking (DTN),'' Space Communications and Navigation (SCaN). Disponible: \url{https://www.nasa.gov/communicating-with-mis-sions/delay-disruption-tolerant-networking/}.
+\end{thebibliography}
+
+\end{document}

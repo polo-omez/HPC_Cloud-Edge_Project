@@ -1,0 +1,22 @@
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEtIP2YtTimdx6uAVkGuL4nf7OKbkJ/PQk5uI4hRnwJ8 pablogomez0904@gmail.com.
+packages:
+  - curl
+  - iproute2
+  - iptables
+  - python3
+write_files:
+  - path: /etc/netplan/60-orbital.yaml
+    content: |
+      network:
+        version: 2
+        ethernets:
+          enp2s0:
+            dhcp4: true
+runcmd:
+  - netplan apply
