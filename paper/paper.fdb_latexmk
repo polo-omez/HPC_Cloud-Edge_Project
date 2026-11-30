@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796057688.12708 "paper.tex" "paper.pdf" "paper" 1796057688.59928 0
+["pdflatex"] 1796058973.1343 "paper.tex" "paper.pdf" "paper" 1796058973.74169 0
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1775415801 1292 3059476c50a24578715759f22652f3d0 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrb8t.tfm" 1775415801 1384 87406e4336af44af883a035f17f319d9 ""
@@ -156,8 +156,8 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1796039910 5381098 9f966685d344a3d34adbc94f52661a01 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796039896 2349411 5ba22f8d17d7bfd5e26f1a92caddfa23 ""
-  "paper.aux" 1796057688.55184 2426 1beef715ce4e2417bc0eac211637c32d "pdflatex"
-  "paper.tex" 1796057676.49476 17765 f56d8e83235575c79b05cf7fafd0adea ""
+  "paper.aux" 1796058973.66875 2426 1beef715ce4e2417bc0eac211637c32d "pdflatex"
+  "paper.tex" 1796058972.82225 17811 2f8cdebc45307c56a68840f185ea90ed ""
   (generated)
   "paper.aux"
   "paper.log"

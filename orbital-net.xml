@@ -1,0 +1,11 @@
+<network>
+  <name>orbital-net</name>
+  <bridge name='virbr-orb' stp='on' delay='0'/>
+  <ip address='10.10.0.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.10.0.10' end='10.10.0.50'/>
+      <host mac='52:54:00:00:00:10' name='ground-station' ip='10.10.0.10'/>
+      <host mac='52:54:00:00:00:20' name='leo-sat-01' ip='10.10.0.20'/>
+    </dhcp>
+  </ip>
+</network>
