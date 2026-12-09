@@ -1,0 +1,72 @@
+% Generado automáticamente a partir de analysis/templates/plantilla.tex
+% Requiere \usepackage{booktabs,graphicx} en el preámbulo de IEEEtran
+
+\begin{table}[t]
+\centering
+\caption{Summary of Autonomy, Resilience, and On-Board Overhead (Mean $\pm$ SD)}
+\label{tab:summary}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{K3s} & \textbf{KubeEdge} \\
+\midrule
+Exp 1A: Recovery time (s)      & {{EXP1A_REC_K3S}}      & {{EXP1A_REC_KUBEEDGE}} \\
+Exp 1A: Delivery ratio (\%)    & {{EXP1A_DEL_K3S}}      & {{EXP1A_DEL_KUBEEDGE}} \\
+Exp 1B: Recovery time (s)      & {{EXP1B_REC_K3S}}      & {{EXP1B_REC_KUBEEDGE}} \\
+Exp 1B: Delivery ratio (\%)    & {{EXP1B_DEL_K3S}}      & {{EXP1B_DEL_KUBEEDGE}} \\
+\midrule
+Exp 3A: Availability (\%)      & {{EXP3A_AVAIL_K3S}}    & {{EXP3A_AVAIL_KUBEEDGE}} \\
+Exp 3A: Max outage (s)         & {{EXP3A_GAP_K3S}}      & {{EXP3A_GAP_KUBEEDGE}} \\
+Exp 3B: Availability (\%)      & {{EXP3B_AVAIL_K3S}}    & {{EXP3B_AVAIL_KUBEEDGE}} \\
+Exp 3B: Max outage (s)         & {{EXP3B_GAP_K3S}}      & {{EXP3B_GAP_KUBEEDGE}} \\
+\midrule
+Exp 4: Idle RAM (MB)           & {{EXP4_MEM_IDLE_K3S}}  & {{EXP4_MEM_IDLE_KUBEEDGE}} \\
+Exp 4: Active RAM (MB)         & {{EXP4_MEM_ACT_K3S}}   & {{EXP4_MEM_ACT_KUBEEDGE}} \\
+Exp 4: Idle CPU (\%)           & {{EXP4_CPU_IDLE_K3S}}  & {{EXP4_CPU_IDLE_KUBEEDGE}} \\
+Exp 4: Active CPU (\%)         & {{EXP4_CPU_ACT_K3S}}   & {{EXP4_CPU_ACT_KUBEEDGE}} \\
+Exp 4: Resync time (s)         & {{EXP4_RESYNC_K3S}}    & {{EXP4_RESYNC_KUBEEDGE}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Deployment Time and Transferred Data Under LEO Bandwidth Limits (Exp 2)}
+\label{tab:exp2}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Image} & \textbf{Rate} & \multicolumn{2}{c}{\textbf{K3s}} & \multicolumn{2}{c}{\textbf{KubeEdge}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & (Mbps) & Time (s) & RX (MB) & Time (s) & RX (MB) \\
+\midrule
+{{EXP2_ROWS}}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{{{FIG_DIR}}/fig1_autonomy_recovery.pdf}
+\caption{Offline fault recovery time and end-to-end telemetry delivery ratio under Exp 1A (container kill) and Exp 1B (node reboot / SEFI).}
+\label{fig:exp1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{{{FIG_DIR}}/fig2_bandwidth_deploy.pdf}
+\caption{Deployment time across LEO downlink bandwidth limits (1, 2, and 5 Mbps) for lightweight (\texttt{v1-alpine}) and standard (\texttt{v1-std}) images.}
+\label{fig:exp2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{{{FIG_DIR}}/fig3_update_resilience.pdf}
+\caption{Mission availability and maximum telemetry outage during blackout for faulty update (Exp 3A) and ground-issued rollback (Exp 3B).}
+\label{fig:exp3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{{{FIG_DIR}}/fig4_overhead_resync.pdf}
+\caption{On-board agent memory footprint, CPU utilization (idle vs. active), and post-blackout node resynchronization time (Exp 4).}
+\label{fig:exp4}
+\end{figure*}

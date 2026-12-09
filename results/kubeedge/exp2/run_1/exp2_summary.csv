@@ -1,0 +1,3 @@
+image,rate_mbps,status,deploy_s,rx_mb
+v1-alpine,5,TIMEOUT,103.93,18.34
+v1-std,5,TIMEOUT,92.57,51.08

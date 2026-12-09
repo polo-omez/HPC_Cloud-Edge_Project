@@ -1,0 +1,49 @@
+% Tablas autogeneradas por analysis/plot_results.py
+% Requiere \usepackage{booktabs} en el preámbulo IEEEtran
+
+\begin{table}[t]
+\centering
+\caption{Summary of Autonomy, Resilience, and On-Board Overhead (Mean $\pm$ SD)}
+\label{tab:summary}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{K3s} & \textbf{KubeEdge} \\
+\midrule
+Exp 1A: Recovery time (s) & 5.6 & 5.2 \\
+Exp 1A: Delivery ratio (\%) & 100.0 & 100.0 \\
+Exp 1B: Recovery time (s) & -- & 120.3 \\
+Exp 1B: Delivery ratio (\%) & -- & 100.0 \\
+\midrule
+Exp 3A: Availability (\%) & 100.0 & 100.0 \\
+Exp 3A: Max outage (s) & 90.6 & 7.0 \\
+Exp 3B: Availability (\%) & -- & 100.0 \\
+Exp 3B: Max outage (s) & -- & 5.9 \\
+\midrule
+Exp 4: Idle RAM (MB) & -- & 81.5 \\
+Exp 4: Active RAM (MB) & -- & 83.4 \\
+Exp 4: Idle CPU (\%) & -- & 3.86 \\
+Exp 4: Active CPU (\%) & -- & 4.58 \\
+Exp 4: Resync time (s) & -- & 88.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Deployment Time and Transferred Data Under LEO Bandwidth Limits (Exp 2)}
+\label{tab:exp2}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Image} & \textbf{Rate} & \multicolumn{2}{c}{\textbf{K3s}} & \multicolumn{2}{c}{\textbf{KubeEdge}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & (Mbps) & Time (s) & RX (MB) & Time (s) & RX (MB) \\
+\midrule
+v1-alpine & 1 & 18.8 & 0.3 & -- & -- \\
+v1-alpine & 2 & 1.0 & 0.0 & -- & -- \\
+v1-alpine & 5 & 8.3 & 0.1 & Timeout & 18.3 \\
+v1-std & 1 & 1.0 & 0.0 & -- & -- \\
+v1-std & 2 & 0.9 & 25.3 & -- & -- \\
+v1-std & 5 & 0.9 & 0.1 & Timeout & 51.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

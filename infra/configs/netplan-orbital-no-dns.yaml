@@ -1,0 +1,8 @@
+network:
+  version: 2
+  ethernets:
+    enp2s0:
+      dhcp4: true
+      dhcp4-overrides:
+        use-dns: false
+        use-routes: false

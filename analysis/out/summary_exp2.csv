@@ -1,0 +1,9 @@
+image,rate_mbps,status,deploy_s,rx_mb,orch,run,success
+v1-alpine,1,SUCCESS,18.75,0.28,k3s,run_1,True
+v1-alpine,2,SUCCESS,1.03,0.03,k3s,run_1,True
+v1-alpine,5,SUCCESS,8.33,0.07,k3s,run_1,True
+v1-std,1,SUCCESS,0.96,0.03,k3s,run_1,True
+v1-std,2,SUCCESS,0.94,25.28,k3s,run_1,True
+v1-std,5,SUCCESS,0.95,0.05,k3s,run_1,True
+v1-alpine,5,TIMEOUT,103.93,18.34,kubeedge,run_1,False
+v1-std,5,TIMEOUT,92.57,51.08,kubeedge,run_1,False

@@ -1,3 +1,7 @@
 *.img
 *.qcow2
 user-data.yaml
+.venv/
+venv/
+
+__pycache__

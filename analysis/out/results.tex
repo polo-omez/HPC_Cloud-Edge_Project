@@ -1,0 +1,77 @@
+% Generado automáticamente a partir de analysis/templates/plantilla.tex
+% Requiere \usepackage{booktabs,graphicx} en el preámbulo de IEEEtran
+
+\begin{table}[t]
+\centering
+\caption{Summary of Autonomy, Resilience, and On-Board Overhead (Mean $\pm$ SD)}
+\label{tab:summary}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{K3s} & \textbf{KubeEdge} \\
+\midrule
+Exp 1A: Recovery time (s)      & 5.6      & 5.2 \\
+Exp 1A: Delivery ratio (\%)    & 100.0      & 100.0 \\
+Exp 1B: Recovery time (s)      & --      & 120.3 \\
+Exp 1B: Delivery ratio (\%)    & --      & 100.0 \\
+\midrule
+Exp 3A: Availability (\%)      & 100.0    & 100.0 \\
+Exp 3A: Max outage (s)         & 90.6      & 7.0 \\
+Exp 3B: Availability (\%)      & --    & 100.0 \\
+Exp 3B: Max outage (s)         & --      & 5.9 \\
+\midrule
+Exp 4: Idle RAM (MB)           & --  & 81.5 \\
+Exp 4: Active RAM (MB)         & --   & 83.4 \\
+Exp 4: Idle CPU (\%)           & --  & 3.86 \\
+Exp 4: Active CPU (\%)         & --   & 4.58 \\
+Exp 4: Resync time (s)         & --    & 88.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Deployment Time and Transferred Data Under LEO Bandwidth Limits (Exp 2)}
+\label{tab:exp2}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Image} & \textbf{Rate} & \multicolumn{2}{c}{\textbf{K3s}} & \multicolumn{2}{c}{\textbf{KubeEdge}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & (Mbps) & Time (s) & RX (MB) & Time (s) & RX (MB) \\
+\midrule
+v1-alpine & 1 & 18.8 & 0.3 & -- & -- \\
+v1-alpine & 2 & 1.0 & 0.0 & -- & -- \\
+v1-alpine & 5 & 8.3 & 0.1 & Timeout & 18.3 \\
+v1-std & 1 & 1.0 & 0.0 & -- & -- \\
+v1-std & 2 & 0.9 & 25.3 & -- & -- \\
+v1-std & 5 & 0.9 & 0.1 & Timeout & 51.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{analysis/out/fig1_autonomy_recovery.pdf}
+\caption{Offline fault recovery time and end-to-end telemetry delivery ratio under Exp 1A (container kill) and Exp 1B (node reboot / SEFI).}
+\label{fig:exp1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{analysis/out/fig2_bandwidth_deploy.pdf}
+\caption{Deployment time across LEO downlink bandwidth limits (1, 2, and 5 Mbps) for lightweight (\texttt{v1-alpine}) and standard (\texttt{v1-std}) images.}
+\label{fig:exp2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{analysis/out/fig3_update_resilience.pdf}
+\caption{Mission availability and maximum telemetry outage during blackout for faulty update (Exp 3A) and ground-issued rollback (Exp 3B).}
+\label{fig:exp3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{analysis/out/fig4_overhead_resync.pdf}
+\caption{On-board agent memory footprint, CPU utilization (idle vs. active), and post-blackout node resynchronization time (Exp 4).}
+\label{fig:exp4}
+\end{figure*}

@@ -1,0 +1,4 @@
+orch,exp,run,cut_dur_s,v1_samples_cut,v2_samples_cut,total_samples_cut,max_outage_s,avail_pct,recv_count
+k3s,exp3a,run_1,421.40900015830994,3,61,64,90.59699988365173,100.0,35
+kubeedge,exp3a,run_1,121.34300017356873,4,22,26,7.00600004196167,100.0,9
+kubeedge,exp3b,run_1,121.41400003433228,18,22,40,5.921000003814697,100.0,41

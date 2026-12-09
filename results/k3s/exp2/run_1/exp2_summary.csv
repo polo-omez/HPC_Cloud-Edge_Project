@@ -1,0 +1,7 @@
+image,rate_mbps,status,deploy_s,rx_mb
+v1-alpine,1,SUCCESS,18.75,0.28
+v1-alpine,2,SUCCESS,1.03,0.03
+v1-alpine,5,SUCCESS,8.33,0.07
+v1-std,1,SUCCESS,0.96,0.03
+v1-std,2,SUCCESS,0.94,25.28
+v1-std,5,SUCCESS,0.95,0.05

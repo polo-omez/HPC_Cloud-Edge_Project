@@ -1,0 +1,2 @@
+NAME                           READY   STATUS    RESTARTS     AGE     IP          NODE         NOMINATED NODE   READINESS GATES
+sat-mission-5cc978cf9c-shjw6   0/1     Running   1 (6s ago)   2m12s   10.42.1.5   leo-sat-01   <none>           <none>

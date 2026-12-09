@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sat-mission
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: sat-mission
+  template:
+    metadata:
+      labels:
+        app: sat-mission
+        version: v2
+    spec:
+      nodeSelector:
+        role: satellite
+      containers:
+        - name: mission
+          image: 10.10.0.10:5000/sat-mission:v2-faulty
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: GROUND_URL
+              value: "http://10.10.0.10:8080"
+            - name: INTERVAL
+              value: "5"
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 2
+          volumeMounts:
+            - name: sat-data
+              mountPath: /data
+      volumes:
+        - name: sat-data
+          hostPath:
+            path: /var/lib/sat-data
+            type: DirectoryOrCreate
