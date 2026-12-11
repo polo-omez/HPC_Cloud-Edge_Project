@@ -1,0 +1,6 @@
+FROM python:3.11-alpine
+WORKDIR /app
+COPY sat_app.py .
+ENV APP_VERSION=v2 FAIL_AFTER=15
+EXPOSE 8000
+CMD ["python", "-u", "sat_app.py"]

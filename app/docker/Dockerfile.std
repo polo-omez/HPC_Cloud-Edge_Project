@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN dd if=/dev/urandom of=/app/onboard_model.bin bs=1M count=250
+COPY sat_app.py .
+ENV APP_VERSION=v1-std FAIL_AFTER=0
+EXPOSE 8000
+CMD ["python", "-u", "sat_app.py"]

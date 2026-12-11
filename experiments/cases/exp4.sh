@@ -21,6 +21,8 @@ run_exp4() {
         sudo systemctl reset-failed sat-metrics 2>/dev/null || true
         sudo systemd-run --unit=sat-metrics --uid=ubuntu --gid=ubuntu \
             /home/ubuntu/collect_metrics.sh /tmp/overhead_active.csv ${active_duration}
+        sleep 1
+        systemctl is-active --quiet sat-metrics
     "
 
     orbital_link cut

@@ -1,5 +1,5 @@
 event,ts
-pod_ready,1796831871.943
-link_cut,1796831887.649
-fault_injected_1b,1796831907.655
-link_restored,1796832019.995
+pod_ready,1796955255.168
+link_cut,1796955285.544
+fault_injected_1b,1796955465.547
+link_restored,1796955706.127

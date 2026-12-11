@@ -1,7 +1,20 @@
-*.img
+# Imágenes de máquinas virtuales (distribuir externamente)
 *.qcow2
-user-data.yaml
+*.img
+*.iso
+*.zst
+
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
 .venv/
 venv/
 
-__pycache__
+# Documentación interna / LaTeX no incluida en el repo
+slides/
+paper/
+
+# Logs y temporales
+*.log
+results/**/results.txt
+results/results.txt

@@ -1,6 +1,6 @@
 event,ts
-idle_start,1796832770.752
-idle_end,1796832790.354
-cut_start,1796832832.146
-reconnect_start,1796832953.464
-node_ready,1796833042.234
+idle_start,1796963305.873
+idle_end,1796963606.032
+cut_start,1796963614.219
+reconnect_start,1796964034.834
+node_ready,1796964126.082

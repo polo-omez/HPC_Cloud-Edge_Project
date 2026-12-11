@@ -18,10 +18,18 @@ run_exp3() {
     else
         sleep 25 # esperar fallo de sonda y lanzar rollback
         log_event "$timeline" "rollback_issued"
-        ssh_run "$GROUND_IP" "kubectl rollout undo deployment/sat-mission"
-        sleep 2
+        ssh_run "$GROUND_IP" "
+            kubectl rollout undo deployment/sat-mission
+            kubectl rollout status deployment/sat-mission --timeout=45s || true
+            for _ in \$(seq 1 40); do
+                cnt=\$(kubectl get pods -l app=sat-mission --no-headers 2>/dev/null | wc -l)
+                [ \"\$cnt\" -le 1 ] && break
+                sleep 1
+            done
+        "
     fi
 
+    ssh_run "$GROUND_IP" "kubectl get pods -o wide" > "${out_dir}/pods_pre_cut.txt"
     orbital_link cut
     log_event "$timeline" "link_cut"
 

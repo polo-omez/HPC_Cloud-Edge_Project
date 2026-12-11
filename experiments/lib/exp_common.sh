@@ -75,12 +75,24 @@ reset_env() {
     scp_to "$GROUND_IP" "${EXP_DIR}/orbital_link.sh"    "~/orbital_link.sh"
     scp_to "$SAT_IP"    "${EXP_DIR}/collect_metrics.sh" "~/collect_metrics.sh"
     ssh_run "$GROUND_IP" "chmod +x ~/orbital_link.sh && ~/orbital_link.sh clear >/dev/null"
-    ssh_run "$SAT_IP"    "chmod +x ~/collect_metrics.sh && sudo rm -f /var/lib/sat-data/*"
+    ssh_run "$GROUND_IP" 'for f in /home/ubuntu/manifests/deployment-*.yaml; do grep -q "automountServiceAccountToken:" "$f" || sed -i -E "0,/^[[:space:]]*containers:/s/^([[:space:]]*)containers:/\1automountServiceAccountToken: false\n\1containers:/" "$f"; done'
+      ssh_run "$SAT_IP"    "chmod +x ~/collect_metrics.sh && sudo rm -f /var/lib/sat-data/*"
 
     if ! wait_node_ready "$GROUND_IP" "leo-sat-01" 45 2; then
         echo "Error: leo-sat-01 no pasó a Ready tras revertir '${snap}'" >&2
         return 1
     fi
+    ssh_run "$SAT_IP" '
+    CRICTL=$(command -v k3s >/dev/null && echo "sudo k3s crictl" || echo "sudo crictl")
+    for i in $(seq 1 45); do
+        if $CRICTL info >/dev/null 2>&1; then
+            exit 0
+        fi
+        sleep 2
+    done
+    echo "Error: timeout esperando al socket CRI ($CRICTL) en leo-sat-01" >&2
+    exit 1
+'
 }
 
 start_receiver() {

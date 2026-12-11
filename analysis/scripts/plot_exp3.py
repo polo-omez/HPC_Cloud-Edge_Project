@@ -47,16 +47,22 @@ def collect_exp3(results_dir: Path) -> pd.DataFrame:
 
                     if "version" in in_cut.columns:
                         ver = in_cut["version"].astype(str).str.lower()
-                        v1_cut = int(ver.str.contains("v1").sum())
-                        v2_cut = int(ver.str.contains("v2").sum())
+                        in_cut_v1 = in_cut[ver.str.contains("v1")]
+                        in_cut_v2 = in_cut[ver.str.contains("v2")]
+                        v1_cut = len(in_cut_v1)
+                        v2_cut = len(in_cut_v2)
+                    else:
+                        in_cut_v1 = in_cut
+                        v1_cut = len(in_cut_v1)
 
-                    pts = [cut_ts] + in_cut["ts"].tolist() + [restore_ts]
+                    # Hueco máximo y disponibilidad medidos SOLO sobre servicio sano (v1)
+                    pts = [cut_ts] + in_cut_v1["ts"].tolist() + [restore_ts]
                     gaps = np.diff(pts)
                     max_gap_s = float(np.max(gaps)) if len(gaps) else cut_dur
 
                     if cut_dur and cut_dur > 0:
                         expected = max(1.0, cut_dur / 7.0)
-                        avail_pct = min(100.0, 100.0 * len(in_cut) / expected)
+                        avail_pct = min(100.0, 100.0 * v1_cut / expected)
 
                 rows.append(
                     {

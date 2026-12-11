@@ -27,10 +27,11 @@ run_exp1() {
             CID=$($CRICTL ps --name mission -q | head -n1)
             [ -n "$CID" ] && $CRICTL stop "$CID" && $CRICTL rm "$CID" || true
         '
-      else
+    else
         local old_boot_id new_ip new_boot_id=""
         old_boot_id=$(ssh_run "$SAT_IP" "cat /proc/sys/kernel/random/boot_id")
-        virsh reboot leo-sat-01 >/dev/null
+        ssh_run "$SAT_IP" "sync" || true
+        virsh reset leo-sat-01 >/dev/null
         for _ in $(seq 1 60); do
             sleep 3
             new_ip=$(get_mgmt_ip leo-sat-01)

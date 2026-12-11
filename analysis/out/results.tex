@@ -9,21 +9,21 @@
 \toprule
 \textbf{Metric} & \textbf{K3s} & \textbf{KubeEdge} \\
 \midrule
-Exp 1A: Recovery time (s)      & 5.6      & 5.2 \\
-Exp 1A: Delivery ratio (\%)    & 100.0      & 100.0 \\
-Exp 1B: Recovery time (s)      & --      & 120.3 \\
-Exp 1B: Delivery ratio (\%)    & --      & 100.0 \\
+Exp 1A: Recovery time (s)      & 3.7 $\pm$ 0.3      & 3.2 $\pm$ 0.1 \\
+Exp 1A: Delivery ratio (\%)    & 99.6 $\pm$ 0.7      & 98.8 $\pm$ 0.0 \\
+Exp 1B: Recovery time (s)      & 245.5 $\pm$ 0.3      & 20.6 $\pm$ 0.3 \\
+Exp 1B: Delivery ratio (\%)    & 100.0 $\pm$ 0.0      & 100.0 $\pm$ 0.0 \\
 \midrule
-Exp 3A: Availability (\%)      & 100.0    & 100.0 \\
-Exp 3A: Max outage (s)         & 90.6      & 7.0 \\
-Exp 3B: Availability (\%)      & --    & 100.0 \\
-Exp 3B: Max outage (s)         & --      & 5.9 \\
+Exp 3A: Availability (\%)      & 5.5 $\pm$ 1.0    & 6.1 $\pm$ 1.0 \\
+Exp 3A: Max outage (s)         & 398.9 $\pm$ 3.5      & 398.3 $\pm$ 3.6 \\
+Exp 3B: Availability (\%)      & 99.9 $\pm$ 0.0    & 99.9 $\pm$ 0.0 \\
+Exp 3B: Max outage (s)         & 7.0 $\pm$ 0.0      & 7.0 $\pm$ 0.0 \\
 \midrule
-Exp 4: Idle RAM (MB)           & --  & 81.5 \\
-Exp 4: Active RAM (MB)         & --   & 83.4 \\
-Exp 4: Idle CPU (\%)           & --  & 3.86 \\
-Exp 4: Active CPU (\%)         & --   & 4.58 \\
-Exp 4: Resync time (s)         & --    & 88.8 \\
+Exp 4: Idle RAM (MB)           & 183.3 $\pm$ 1.2  & 85.1 $\pm$ 1.0 \\
+Exp 4: Active RAM (MB)         & 191.2 $\pm$ 0.7   & 88.7 $\pm$ 0.4 \\
+Exp 4: Idle CPU (\%)           & 0.84 $\pm$ 0.03  & 0.82 $\pm$ 0.01 \\
+Exp 4: Active CPU (\%)         & 1.16 $\pm$ 0.02   & 1.43 $\pm$ 0.03 \\
+Exp 4: Resync time (s)         & 2.0 $\pm$ 0.7    & 111.4 $\pm$ 24.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -38,12 +38,12 @@ Exp 4: Resync time (s)         & --    & 88.8 \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
  & (Mbps) & Time (s) & RX (MB) & Time (s) & RX (MB) \\
 \midrule
-v1-alpine & 1 & 18.8 & 0.3 & -- & -- \\
-v1-alpine & 2 & 1.0 & 0.0 & -- & -- \\
-v1-alpine & 5 & 8.3 & 0.1 & Timeout & 18.3 \\
-v1-std & 1 & 1.0 & 0.0 & -- & -- \\
-v1-std & 2 & 0.9 & 25.3 & -- & -- \\
-v1-std & 5 & 0.9 & 0.1 & Timeout & 51.1 \\
+v1-alpine & 1 & Timeout & 20.2 $\pm$ 0.0 & Timeout & 18.7 $\pm$ 2.2 \\
+v1-alpine & 2 & 103.4 $\pm$ 3.2 & 20.2 $\pm$ 0.0 & 102.5 $\pm$ 1.6 & 20.1 $\pm$ 0.0 \\
+v1-alpine & 5 & 69.7 $\pm$ 3.9 & 20.1 $\pm$ 0.0 & 70.3 $\pm$ 1.7 & 20.1 $\pm$ 0.0 \\
+v1-std & 1 & Timeout & 21.2 $\pm$ 0.1 & Timeout & 21.2 $\pm$ 0.1 \\
+v1-std & 2 & Timeout & 42.3 $\pm$ 0.0 & Timeout & 42.2 $\pm$ 0.2 \\
+v1-std & 5 & Timeout & 85.4 $\pm$ 0.7 & 123.4 $\pm$ 99.0 & 57.0 $\pm$ 49.4 \\
 \bottomrule
 \end{tabular}
 \end{table}

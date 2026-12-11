@@ -1,4 +1,4 @@
-NAME                           READY   STATUS        RESTARTS   AGE     IP          NODE         NOMINATED NODE   READINESS GATES
-sat-mission-67f667bcd7-gqb82   1/1     Terminating   0          3m19s   10.88.0.2   leo-sat-01   <none>           <none>
-sat-mission-67f667bcd7-pjxbv   0/1     Running       0          2m24s   10.88.0.4   leo-sat-01   <none>           <none>
-sat-mission-7c58cdfbb7-55mmd   0/1     Running       0          2m52s   10.88.0.3   leo-sat-01   <none>           <none>
+NAME                           READY   STATUS        RESTARTS        AGE     IP          NODE         NOMINATED NODE   READINESS GATES
+sat-mission-59484f66c9-2tb2c   1/1     Terminating   0               8m55s   10.88.0.4   leo-sat-01   <none>           <none>
+sat-mission-59484f66c9-z9mbt   0/1     Pending       0               2m7s    <none>      <none>       <none>           <none>
+sat-mission-5cd4967c59-5mgbb   0/1     Terminating   1 (8m25s ago)   9m21s   10.88.0.3   leo-sat-01   <none>           <none>
