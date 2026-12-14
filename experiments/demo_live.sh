@@ -6,7 +6,7 @@ SAT_IP=$(virsh domifaddr leo-sat-01 | awk '/ipv4/ {sub(/\/.*/, "", $4); print $4
 SSH_OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=3 -q"
 
 echo "=== [1/4] ENLACE NOMINAL: telemetria llegando a Tierra ==="
-ssh $SSH_OPTS ubuntu@"$GROUND_IP" "tail -n 3 /tmp/ground_received.csv"
+ssh $SSH_OPTS ubuntu@"$GROUND_IP" "tail -n 3 ~/space-app/ground/ground_received.csv"
 sleep 4
 
 echo "=== [2/4] CORTE ORBITAL (iptables DROP) + FALLO SEFI (virsh reset) ==="
@@ -35,4 +35,4 @@ sleep 6
 echo "=== [4/4] RESTAURACION DE ENLACE: vaciado de bufer acumulado ==="
 ssh $SSH_OPTS ubuntu@"$GROUND_IP" "~/orbital_link.sh restore"
 sleep 3
-ssh $SSH_OPTS ubuntu@"$GROUND_IP" "tail -n 8 /tmp/ground_received.csv"
+ssh $SSH_OPTS ubuntu@"$GROUND_IP" "tail -n 8 ~/space-app/ground/ground_received.csv"

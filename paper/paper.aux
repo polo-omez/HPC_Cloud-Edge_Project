@@ -5,33 +5,74 @@
 \catcode `<\active 
 \catcode `>\active 
 \@nameuse{es@quoting}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{b1,b2}
-\citation{b3}
-\citation{b3}
+\citation{b1,b14}
+\citation{b3,b16}
 \babel@aux{spanish}{}
-\@writefile{toc}{\contentsline {section}{\numberline {I}Introducción y Objetivos}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {II}Arquitectura y Relación con CAP}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Ubicación del Cómputo y Dominios de la Misión}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introducción}{1}{section.1}\protected@file@percent }
+\citation{b15}
+\citation{b16}
+\citation{b14}
+\citation{b1,b2}
 \citation{b5}
-\citation{b4}
 \citation{b6}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Arquitectura emulada en KVM/QEMU con separación entre red orbital degradada y red de gestión.}}{2}{}\protected@file@percent }
-\newlabel{fig:arch}{{1}{2}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Conexión con Computación de Altas Prestaciones}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Trabajo Preliminar}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Plan Experimental e Implementación}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Supuestos del Entorno Espacial}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Implementación, Entradas, Salidas y Demostración}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Batería de Experimentos y Métricas}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Limitaciones de la Evidencia}{2}{}\protected@file@percent }
+\citation{b7}
+\citation{b8,b9}
+\citation{b12}
+\citation{b10}
+\citation{b11}
+\citation{b13}
+\citation{b4}
+\citation{b3,b16}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Antecedentes y Ámbito Tecnológico}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Arquitectura y Método Experimental}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Arquitectura Emulada Tierra--Satélite}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Aislamiento de Red y Control de Enrutamiento}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Aplicación de Misión, Flujo de Datos y Modelo de Fallos}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Arquitectura del banco de pruebas emulado en KVM/QEMU, diferenciando la red orbital degradada (\texttt  {orbital-net}, \texttt  {10.10.0.0/24}) de la red de gestión (\texttt  {default}, \texttt  {192.168.122.0/24}).}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{3}{Arquitectura del banco de pruebas emulado en KVM/QEMU, diferenciando la red orbital degradada (\texttt {orbital-net}, \texttt {10.10.0.0/24}) de la red de gestión (\texttt {default}, \texttt {192.168.122.0/24})}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Supuestos Espaciales, Escenarios y Métricas}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Resumen de autonomía, resiliencia y sobrecoste a bordo (Media $\pm $ DT, $n=3$ rondas)}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:summary}{{I}{4}{Resumen de autonomía, resiliencia y sobrecoste a bordo (Media $\pm $ DT, $n=3$ rondas)}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Implementación, Resultados y Demostración}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Exp 1: Autonomía Offline y Resiliencia ante SEFI}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Tiempo de despliegue y datos RX bajo límites LEO (Exp~2, pase 180\,s)}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:exp2}{{II}{4}{Tiempo de despliegue y datos RX bajo límites LEO (Exp~2, pase 180\,s)}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Exp 2: Despliegue bajo Ancho de Banda LEO Limitado}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Exp 3: Resiliencia ante Actualizaciones Defectuosas}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Exp 4: Sobrecoste a Bordo y Compromiso de Resincronización}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Tiempo de recuperación ante fallos \textit  {offline} y tasa de entrega de telemetría extremo a extremo en Exp~1A (caída de contenedor) y Exp~1B (reinicio hardware / SEFI).}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:exp1}{{2}{5}{Tiempo de recuperación ante fallos \textit {offline} y tasa de entrega de telemetría extremo a extremo en Exp~1A (caída de contenedor) y Exp~1B (reinicio hardware / SEFI)}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Tiempo de despliegue extremo a extremo frente al ancho de banda disponible (1, 2 y 5\,Mbps) para imágenes ligeras (\texttt  {v1-alpine}) y pesadas (\texttt  {v1-std}).}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:exp2}{{3}{5}{Tiempo de despliegue extremo a extremo frente al ancho de banda disponible (1, 2 y 5\,Mbps) para imágenes ligeras (\texttt {v1-alpine}) y pesadas (\texttt {v1-std})}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Plan Futuro, Limitaciones y Riesgos}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Limitaciones de la Evidencia}{5}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Líneas de Trabajo Futuro}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Disponibilidad del servicio de misión y hueco máximo de telemetría durante el apagón en actualización defectuosa sin revertir (Exp~3A) frente a \textit  {rollback} preventivo (Exp~3B).}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:exp3}{{4}{6}{Disponibilidad del servicio de misión y hueco máximo de telemetría durante el apagón en actualización defectuosa sin revertir (Exp~3A) frente a \textit {rollback} preventivo (Exp~3B)}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Huella de memoria RAM (\texttt  {VmRSS}), consumo de CPU (reposo vs.\ activo) y tiempo de resincronización del plano de control tras el apagón de 420\,s (Exp~4).}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:exp4}{{5}{6}{Huella de memoria RAM (\texttt {VmRSS}), consumo de CPU (reposo vs.\ activo) y tiempo de resincronización del plano de control tras el apagón de 420\,s (Exp~4)}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Gestión de Riesgos y Contingencia}{6}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Impacto Económico}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusiones}{6}{section.7}\protected@file@percent }
 \bibcite{b1}{1}
 \bibcite{b2}{2}
 \bibcite{b3}{3}
 \bibcite{b4}{4}
 \bibcite{b5}{5}
 \bibcite{b6}{6}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Plan experimental comparativo entre K3s (\textit  {baseline}) y KubeEdge bajo enlace LEO emulado}}{3}{}\protected@file@percent }
-\newlabel{tab:exp}{{I}{3}{}{table.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Impacto Económico}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Referencias}{3}{}\protected@file@percent }
-\gdef \@abspage@last{3}
+\bibcite{b7}{7}
+\bibcite{b8}{8}
+\bibcite{b9}{9}
+\bibcite{b10}{10}
+\bibcite{b11}{11}
+\bibcite{b12}{12}
+\bibcite{b13}{13}
+\bibcite{b14}{14}
+\bibcite{b15}{15}
+\bibcite{b16}{16}
+\@writefile{toc}{\contentsline {section}{Referencias}{7}{section*.1}\protected@file@percent }
+\gdef \@abspage@last{7}

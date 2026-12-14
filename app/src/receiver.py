@@ -4,7 +4,8 @@ import os
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-CSV_FILE = os.getenv("GROUND_CSV", "ground_received.csv")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_FILE = os.getenv("GROUND_CSV", os.path.join(SCRIPT_DIR, "ground_received.csv"))
 
 if not os.path.exists(CSV_FILE):
     with open(CSV_FILE, "w", newline="") as f:

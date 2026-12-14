@@ -18,3 +18,5 @@ paper/
 *.log
 results/**/results.txt
 results/results.txt
+
+demo_setup.sh
