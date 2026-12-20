@@ -190,5 +190,5 @@ python3 -m venv .venv
 
 ## Autores
 
-- **Pablo Gómez Chamorro** — (`0904pablogomez@gmail.com`)
+- **Pablo Gómez Chamorro** 
 - **Dumitru Cristian Dobrota** 
