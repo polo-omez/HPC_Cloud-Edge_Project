@@ -35,4 +35,5 @@ sleep 6
 echo "=== [4/4] RESTAURACION DE ENLACE: vaciado de bufer acumulado ==="
 ssh $SSH_OPTS ubuntu@"$GROUND_IP" "~/orbital_link.sh restore"
 sleep 3
+echo "received_ts,seq,created_ts,delay_s,version,from_buffer"
 ssh $SSH_OPTS ubuntu@"$GROUND_IP" "tail -n 8 ~/space-app/ground/ground_received.csv"
